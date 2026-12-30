@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "The two places where the pack `mtp mode fix` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
+  "The three places where the pack `mtp mode fix` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
   "It has the form of open-field's profiles/op1f-1.7.3.json, which says what each field means.",
   "module_base and reserved_bytes are the room for open-field's code, as its main profile names it: the pack is linked for the room behind the loader."
  ],
@@ -27,6 +27,13 @@
    "sum": "0xfd912b35",
    "group": "mtp mode fix",
    "name": "In MTP's receiving of a WAV: the load of the number of frames to read now, and the choice of the reader."
+  },
+  {
+   "address": "0x8fcad790",
+   "length": 8,
+   "sum": "0x9c3d8046",
+   "group": "mtp mode fix",
+   "name": "In MTP's receiving of a WAV: the load of the most frames it takes, six minutes."
   }
  ],
  "image": [],
@@ -47,6 +54,12 @@
      "form": "jump",
      "target": "mtp_mode_fix_whole",
      "does": "The same, for no more than the whole frames that have come."
+    },
+    {
+     "address": "0x8fcad790",
+     "form": "jump",
+     "target": "mtp_mode_fix_limit",
+     "does": "The load of what a pack in the list answers for this file; the firmware's six minutes when none does."
     }
    ]
   }

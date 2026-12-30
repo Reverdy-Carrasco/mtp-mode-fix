@@ -11,7 +11,13 @@
  * 2. The OS keeps the most it takes (six minutes on a track or a mixdown side) and drops the rest. When it drops, it moves
  *    the start of its buffer to the end, but not the count of bytes already used from that start. With such a count left
  *    over, the bytes still to use come out below zero, read as billions, and the loop that uses them up never ends.
- *    Place 0x8fcad7e8, the end of the way that drops: R0 the end of the buffer. The count is set back too. */
+ *    Place 0x8fcad7e8, the end of the way that drops: R0 the end of the buffer. The count is set back too.
+ *
+ * 3. The most frames a file may bring is one number for all of them, six minutes. A pack that has room for more on files of
+ *    its own puts a function in the list mtp_mode_fix_most, which this pack offers by that name: four words, 0 where free,
+ *        unsigned most(const void* file)      the most frames this file may bring, or 0: not a file of mine
+ *    It is called in MTP while the file arrives, once a piece, with the firmware's file object. The first answer holds.
+ *    Place 0x8fcad790: P4 the file object, R1 the number; R0, P0 and P1 are used behind it. */
 .section .text
 .align 2
 .global mtp_mode_fix_drop
@@ -70,3 +76,48 @@ mtp_mode_fix_whole:
 .Lother:
     JUMP (P2);
 .size mtp_mode_fix_whole, .-mtp_mode_fix_whole
+
+.global mtp_mode_fix_limit
+.type mtp_mode_fix_limit, STT_FUNC
+mtp_mode_fix_limit:
+    [--SP] = R0;
+    [--SP] = P0;
+    [--SP] = P1;
+    [--SP] = (R7:7, P5:5);
+    SP += -0xc;
+    P5.H = mtp_mode_fix_most;
+    P5.L = mtp_mode_fix_most;
+    R7 = 4;
+.Lnext:
+    P1 = [P5++];
+    CC = P1 == 0;
+    IF CC JUMP .Lfree;
+    R0 = P4;
+    CALL (P1);
+    CC = R0 == 0;
+    IF !CC JUMP .Lanswered;
+.Lfree:
+    R7 += -1;
+    CC = R7 == 0;
+    IF !CC JUMP .Lnext;
+    R0.H = 0x00f2;
+    R0.L = 0x3fa0;
+.Lanswered:
+    R1 = R0;
+    SP += 0xc;
+    (R7:7, P5:5) = [SP++];
+    P1 = [SP++];
+    P0 = [SP++];
+    R0 = [SP++];
+    P2.H = 0x8fca;
+    P2.L = 0xd798;
+    JUMP (P2);
+.size mtp_mode_fix_limit, .-mtp_mode_fix_limit
+
+.section .bss
+.align 4
+.global mtp_mode_fix_most
+.type mtp_mode_fix_most, STT_OBJECT
+mtp_mode_fix_most:
+    .space 16
+.size mtp_mode_fix_most, .-mtp_mode_fix_most

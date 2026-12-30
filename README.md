@@ -32,13 +32,13 @@ There is nothing to set. If the unit does not start, hold `Help` at boot to disa
 ## Good to know
 
 - Files copied before the pack was installed stay as they are. Copy them again.
-- The OS keeps six minutes at most on a track or a mixdown side. The pack does not change that.
+- The OS keeps six minutes at most on a track or a mixdown side. The pack does not change that by itself, but another pack that has room for more can ask for it (see below).
 - Keep the names the unit gives, such as `track_1.wav`. It refuses others.
 - If a copy has already blocked the unit, unplug it and restart it.
 
 ## State
 
-**Version 1, 30 December 2026.** Validated on one OP-1 Field with a Linux computer: a 24-bit stereo file that blocked the copy without the pack arrives and plays correctly with it.
+**Version 2, 30 December 2026.** Validated on one OP-1 Field with a Linux computer: a 24-bit stereo file that blocked the copy without the pack arrived and played correctly with version 1, and a long mixdown was copied out and back in with version 2.
 
 The rest was tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, by comparing the sound with the original: every case above, very short files, extended headers, and 18 other packs installed.
 
@@ -52,6 +52,24 @@ The OS receives a WAV in pieces and reads each piece as it comes.
 |---|---|
 | `0x8fcad55a` | Reads whole samples only. The OS lost the bytes of a sample cut between two pieces, and read the rest out of step |
 | `0x8fcad7e8` | Clears a counter when sound past the limit is dropped. Without it, the OS could loop forever |
+| `0x8fcad790` | Asks the other packs how long this file may be. With no answer, six minutes |
+
+## For pack authors
+
+The OS has one length limit for every imported WAV. A pack that stores longer sound can raise it for its own files, without touching the same place. `mtp mode fix` offers a list of four words, `mtp_mode_fix_most`; put the address of a function in the first free one (0), once, from your frame function:
+
+```cpp
+extern "C" volatile unsigned mtp_mode_fix_most[4] OP1F_NAMED("mtp_mode_fix_most") __attribute__((weak));
+
+// The most frames this file may bring, or 0 when the file is not yours.
+static unsigned most(const unsigned* file);
+
+if (&mtp_mode_fix_most[0] != 0)
+    for (unsigned i = 0; i < 4; ++i)
+        if (!mtp_mode_fix_most[i]) { mtp_mode_fix_most[i] = (unsigned)&most; break; }
+```
+
+`file` is the firmware's file object. The word at `+0x7c` is the track's number, negative when it is not a track; the word at `+0x5c` is the partition, 8 and 9 for mixdown sides A and B. The first answer that is not 0 is used. Only answer with a length you really have room for: the OS writes that much.
 
 ## Build
 

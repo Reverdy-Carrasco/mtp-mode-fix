@@ -12,5 +12,5 @@ Makes WAV files copied over MTP arrive as they are. Install it and forget it: th
 
 - It works on tape tracks and mixdowns.
 - Files copied before the pack was installed stay as they are. Copy them again.
-- The OS still keeps six minutes at most, and drops the rest.
+- The OS keeps six minutes at most and drops the rest, unless another pack makes room for more.
 - Keep the names the unit gives, such as `track_1.wav`. It refuses others.
