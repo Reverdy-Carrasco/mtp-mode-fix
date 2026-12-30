@@ -1,0 +1,20 @@
+{
+  "about": "A WAV copied to the unit over MTP arrives as it is: 24 bits, or with a header that holds more than the sound's format, no longer turn into noise or change sides, and one longer than six minutes no longer stops the transfer. Two places of the firmware, no page, no setting.",
+  "name": "mtp mode fix",
+  "version": 1,
+  "interface": 1,
+  "build": "build_mtp_mode_fix",
+  "sources": [
+    "examples/mtp-mode-fix/mtp_mode_fix.s",
+    "examples/mtp-mode-fix/mtp_mode_fix_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": null,
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

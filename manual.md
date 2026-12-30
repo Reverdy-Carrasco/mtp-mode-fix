@@ -1,0 +1,16 @@
+# mtp mode fix
+
+Makes WAV files copied over MTP arrive as they are. Install it and forget it: there is nothing to set.
+
+## What it fixes
+
+- **Noise:** 24-bit WAVs, and some 32-bit ones, turned into noise.
+- **Left and right swapped:** some 16-bit stereo WAVs changed sides.
+- **Blocked copy:** some 24-bit WAVs, and some longer than six minutes, blocked the unit.
+
+## Good to know
+
+- It works on tape tracks and mixdowns.
+- Files copied before the pack was installed stay as they are. Copy them again.
+- The OS still keeps six minutes at most, and drops the rest.
+- Keep the names the unit gives, such as `track_1.wav`. It refuses others.
