@@ -5,7 +5,7 @@ Makes WAV files copied over MTP arrive as they are. Install it and forget it: th
 ## What it fixes
 
 - **Noise:** 24-bit WAVs, and some 32-bit ones, turned into noise.
-- **Left and right swapped:** some 16-bit stereo WAVs changed sides.
+- **Channels swapped:** some 16-bit stereo WAVs had left and right exchanged.
 - **Blocked copy:** some 24-bit WAVs, and some longer than six minutes, blocked the unit.
 
 ## Good to know

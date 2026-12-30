@@ -12,13 +12,13 @@ Two problems of the original OS, seen in the emulator without any pack:
 
 | WAV copied to the unit | Without the pack | With the pack |
 |---|---|---|
-| 16-bit, plain | right | right |
-| 16-bit stereo, with a title or a program's name before the sound | left and right swapped | right |
-| 24-bit | noise | right |
-| 24-bit, with information after the sound | the unit stops answering | right |
-| 32-bit stereo, plain | right | right |
-| 32-bit, with a title or a program's name before the sound | noise | right |
-| Longer than six minutes | sometimes the unit stops answering | cut at six minutes |
+| 16-bit, plain | correct | correct |
+| 16-bit stereo, with a title or a program's name before the sound | left and right channels swapped | correct |
+| 24-bit | noise | correct |
+| 24-bit, with information after the sound | the unit stops answering | correct |
+| 32-bit stereo, plain | correct | correct |
+| 32-bit, with a title or a program's name before the sound | noise | correct |
+| Longer than six minutes | sometimes the unit stops answering | first six minutes kept (the OS's limit) |
 
 Many audio programs write such information into their files.
 
@@ -38,7 +38,7 @@ There is nothing to set. If the unit does not start, hold `Help` at boot to disa
 
 ## State
 
-**Version 1, 30 December 2026.** Validated on one OP-1 Field with a Linux computer: a 24-bit stereo file that blocked the copy without the pack arrives and plays right with it.
+**Version 1, 30 December 2026.** Validated on one OP-1 Field with a Linux computer: a 24-bit stereo file that blocked the copy without the pack arrives and plays correctly with it.
 
 The rest was tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, by comparing the sound with the original: every case above, very short files, extended headers, and 18 other packs installed.
 

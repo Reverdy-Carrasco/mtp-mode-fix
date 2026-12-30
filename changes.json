@@ -1,3 +1,3 @@
 {"changes": [
-  {"version": 1, "date": "2026-12-30", "items": ["Fix: 24-bit WAVs copied over MTP no longer turn into noise.", "Fix: WAVs with a title or a program's name in them arrive right.", "Fix: some WAVs no longer block the unit during the copy."]}
+  {"version": 1, "date": "2026-12-30", "items": ["Fix: 24-bit WAVs copied over MTP no longer turn into noise.", "Fix: WAVs with a title or a program's name in them arrive intact.", "Fix: some WAVs no longer block the unit during the copy."]}
 ]}
