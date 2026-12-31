@@ -17,7 +17,14 @@
  *    its own puts a function in the list mtp_mode_fix_most, which this pack offers by that name: four words, 0 where free,
  *        unsigned most(const void* file)      the most frames this file may bring, or 0: not a file of mine
  *    It is called in MTP while the file arrives, once a piece, with the firmware's file object. The first answer holds.
- *    Place 0x8fcad790: P4 the file object, R1 the number; R0, P0 and P1 are used behind it. */
+ *    Place 0x8fcad790: P4 the file object, R1 the number; R0, P0 and P1 are used behind it.
+ *
+ * 4. When MTP opens the OS ejects the tape, which stops it, but leaves the sound running: a held sequencer plays on, and so
+ *    does the radio. Place 0x8c0c75f0, on the key thread, the call that starts MTP (R0 its argument), right behind the
+ *    eject and on MTP's way only, not disk mode's. The sequencer of the instrument the unit is on, when it is on (0x8c0c1000), is
+ *    switched off by the function the sequencer key calls (0x8c0c11b8; 0x08018d2c is the sequencers' controller). Its player's
+ *    stop alone is not enough: ENDLESS in HOLD begins again at the next tick. HOLD stays as it was. The input, when it
+ *    is on (0x8d504388: 2 is off) and the radio (0x11902e48: 2), is switched off by the input key's own function. */
 .section .text
 .align 2
 .global mtp_mode_fix_drop
@@ -113,6 +120,48 @@ mtp_mode_fix_limit:
     P2.L = 0xd798;
     JUMP (P2);
 .size mtp_mode_fix_limit, .-mtp_mode_fix_limit
+
+.global mtp_mode_fix_opens
+.type mtp_mode_fix_opens, STT_FUNC
+mtp_mode_fix_opens:
+    [--SP] = RETS;
+    [--SP] = R0;
+    SP += -0xc;
+    R0.H = 0x0801;
+    R0.L = 0x8d2c;
+    P1.H = 0x8c0c;
+    P1.L = 0x1000;
+    CALL (P1);
+    CC = R0 == 0;
+    IF CC JUMP .Lno_sequencer;
+    R0.H = 0x0801;
+    R0.L = 0x8d2c;
+    R1 = 0;
+    P1.H = 0x8c0c;
+    P1.L = 0x11b8;
+    CALL (P1);
+.Lno_sequencer:
+    P1.H = 0x1190;
+    P1.L = 0x2e48;
+    R0 = [P1];
+    CC = R0 == 2;
+    IF !CC JUMP .Lno_radio;
+    P1.H = 0x8d50;
+    P1.L = 0x4388;
+    CALL (P1);
+    CC = R0 == 2;
+    IF CC JUMP .Lno_radio;
+    P1.H = 0x8c0c;
+    P1.L = 0xe99c;
+    CALL (P1);
+.Lno_radio:
+    SP += 0xc;
+    R0 = [SP++];
+    RETS = [SP++];
+    P1.H = 0x8fcb;
+    P1.L = 0xbf88;
+    JUMP (P1);
+.size mtp_mode_fix_opens, .-mtp_mode_fix_opens
 
 .section .bss
 .align 4

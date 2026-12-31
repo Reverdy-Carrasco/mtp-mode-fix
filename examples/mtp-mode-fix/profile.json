@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "The three places where the pack `mtp mode fix` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
+  "The four places where the pack `mtp mode fix` changes OS 1.7.3+0 of the OP-1 Field. No byte of the firmware is in this file.",
   "It has the form of open-field's profiles/op1f-1.7.3.json, which says what each field means.",
   "module_base and reserved_bytes are the room for open-field's code, as its main profile names it: the pack is linked for the room behind the loader."
  ],
@@ -34,6 +34,13 @@
    "sum": "0x9c3d8046",
    "group": "mtp mode fix",
    "name": "In MTP's receiving of a WAV: the load of the most frames it takes, six minutes."
+  },
+  {
+   "address": "0x8c0c75f0",
+   "length": 8,
+   "sum": "0x30a849bc",
+   "group": "mtp mode fix",
+   "name": "In the opening of MTP (COM, T4), behind the tape's eject: the call that starts MTP."
   }
  ],
  "image": [],
@@ -60,6 +67,12 @@
      "form": "jump",
      "target": "mtp_mode_fix_limit",
      "does": "The load of what a pack in the list answers for this file; the firmware's six minutes when none does."
+    },
+    {
+     "address": "0x8c0c75f0",
+     "form": "call",
+     "target": "mtp_mode_fix_opens",
+     "does": "The sequencer and the radio are switched off when they are on; then the same call."
     }
    ]
   }

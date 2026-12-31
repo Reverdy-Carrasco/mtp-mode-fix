@@ -1,4 +1,5 @@
 {"changes": [
+  {"version": 3, "date": "2026-12-31", "items": ["New: the sequencer and the radio are switched off when MTP opens, like the tape."]},
   {"version": 2, "date": "2026-12-30", "items": ["New: a pack with room for more than six minutes can ask for it."]},
   {"version": 1, "date": "2026-12-30", "items": ["Fix: 24-bit WAVs copied over MTP no longer turn into noise.", "Fix: WAVs with a title or a program's name in them arrive intact.", "Fix: some WAVs no longer block the unit during the copy."]}
 ]}

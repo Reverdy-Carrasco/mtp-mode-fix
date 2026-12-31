@@ -1,6 +1,6 @@
 # mtp mode fix
 
-An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3). It repairs WAV import over MTP: tracks and mixdowns copied from a computer arrive as they are, and no longer block the unit.
+An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3). It repairs WAV import over MTP: tracks and mixdowns copied from a computer arrive as they are, and no longer block the unit. It also silences the unit when MTP opens.
 
 <img src="picture.png" alt="A sound file with a check mark" width="300">
 
@@ -22,6 +22,11 @@ Two problems of the original OS, seen in the emulator without any pack:
 
 Many audio programs write such information into their files.
 
+When MTP opens (`COM`, then `T4`), the OS stops the tape but lets the rest play on. The pack also switches off:
+
+- the **sequencer**, even in HOLD. Press the sequencer key to switch it back on;
+- the **radio**. Press the input key to switch it back on.
+
 ## Install
 
 1. Copy [`out/mtp mode fix.pack`](out/mtp%20mode%20fix.pack) into `packs/`, in **MTP** mode.
@@ -38,7 +43,7 @@ There is nothing to set. If the unit does not start, hold `Help` at boot to disa
 
 ## State
 
-**Version 2, 30 December 2026.** Validated on one OP-1 Field with a Linux computer: a 24-bit stereo file that blocked the copy without the pack arrived and played correctly with version 1, and a long mixdown was copied out and back in with version 2.
+**Version 3, 31 December 2026.** Validated on one OP-1 Field with a Linux computer: a 24-bit stereo file that blocked the copy without the pack arrived and played correctly with version 1, and a long mixdown was copied out and back in with version 2. Version 3 works on it too.
 
 The rest was tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, by comparing the sound with the original: every case above, very short files, extended headers, and 18 other packs installed.
 
@@ -52,6 +57,7 @@ The OS receives a WAV in pieces and reads each piece as it comes.
 |---|---|
 | `0x8fcad55a` | Reads whole samples only. The OS lost the bytes of a sample cut between two pieces, and read the rest out of step |
 | `0x8fcad7e8` | Clears a counter when sound past the limit is dropped. Without it, the OS could loop forever |
+| `0x8c0c75f0` | When MTP opens, right after the tape is ejected: switches off the sequencer and the radio with the OS's own functions |
 | `0x8fcad790` | Asks the other packs how long this file may be. With no answer, six minutes |
 
 ## For pack authors
@@ -83,7 +89,7 @@ python3 -I tools/pack_build.py build3 \
     --out "out/mtp mode fix.pack"
 ```
 
-Built with open-field commit `f30430a` and open-xy commit `f10f6bd`.
+Built with open-field commit `16a1918` and open-xy commit `f10f6bd`.
 
 No firmware binary is in this repository.
 

@@ -13,6 +13,7 @@ op1f_boot_table:
     .long 0x00000014, 0x8fcad7e8, mtp_mode_fix_drop, 0x6fd63083, 0    /* The same end, with the place in what was dropped set back too: without it the unit waits for ever on some lengths. */
     .long 0x00000014, 0x8fcad55a, mtp_mode_fix_whole, 0xfd912b35, 0    /* The same, for no more than the whole frames that have come. */
     .long 0x00000014, 0x8fcad790, mtp_mode_fix_limit, 0x9c3d8046, 0    /* The load of what a pack in the list answers for this file; the firmware's six minutes when none does. */
+    .long 0x00000012, 0x8c0c75f0, mtp_mode_fix_opens, 0x30a849bc, 0    /* The sequencer and the radio are switched off when they are on; then the same call. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

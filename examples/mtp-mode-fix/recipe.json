@@ -1,7 +1,7 @@
 {
-  "about": "A WAV copied to the unit over MTP arrives as it is: 24 bits, or with a header that holds more than the sound's format, no longer turn into noise or change sides, and one longer than the unit takes no longer stops the transfer. It also asks the packs that have put themselves in its list how long a file may be; with no answer it is the firmware's six minutes. Three places of the firmware, no page, no setting.",
+  "about": "A WAV copied to the unit over MTP arrives as it is: 24 bits, or with a header that holds more than the sound's format, no longer turn into noise or change sides, and one longer than the unit takes no longer stops the transfer. It also asks the packs that have put themselves in its list how long a file may be; with no answer it is the firmware's six minutes. When MTP opens, it switches the sequencer and the radio off, as the unit itself stops the tape. Four places of the firmware, no page, no setting.",
   "name": "mtp mode fix",
-  "version": 2,
+  "version": 3,
   "interface": 1,
   "build": "build_mtp_mode_fix",
   "sources": [
