@@ -1,6 +1,6 @@
 # mtp mode fix
 
-An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3). It repairs WAV import over MTP: tracks and mixdowns copied from a computer arrive as they are, and no longer block the unit. It also silences the unit when MTP opens.
+An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3). It repairs WAV import over MTP: tracks and mixdowns copied from a computer arrive as they are, and no longer block the unit. It also stops the sequencer and the radio when MTP opens.
 
 <img src="picture.png" alt="A sound file with a check mark" width="300">
 
@@ -8,7 +8,7 @@ It is the companion of [disk mode fix](https://github.com/Reverdy-Carrasco/disk-
 
 ## What it fixes
 
-Two problems of the original OS, seen in the emulator without any pack:
+Three problems of the original OS, seen in the emulator without any pack: damaged imports, blocked copies, and sound that goes on during MTP.
 
 | WAV copied to the unit | Without the pack | With the pack |
 |---|---|---|
@@ -22,7 +22,7 @@ Two problems of the original OS, seen in the emulator without any pack:
 
 Many audio programs write such information into their files.
 
-When MTP opens (`COM`, then `T4`), the OS stops the tape but lets the rest play on. The pack also switches off:
+When MTP opens (`SHIFT` + `COM`, then `T4`), the OS stops the tape but lets the rest play on. The pack also switches off:
 
 - the **sequencer**, even in HOLD. Press the sequencer key to switch it back on;
 - the **radio**. Press the input key to switch it back on.
